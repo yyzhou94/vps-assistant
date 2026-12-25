@@ -477,12 +477,6 @@ export const mockData = {
           "description": "重启由 seedboxctl 管理的 qBittorrent"
         },
         {
-          "id": "vertex-oneclick",
-          "name": "Vertex 一键安装（VPS）",
-          "url": "apt update -y &&\napt upgrade -y &&\napt install apparmor apparmor-utils -y &&\napt install curl -y &&\ncurl -fsSL https://get.docker.com -o get-docker.sh &&\nsh get-docker.sh &&\ntimedatectl set-timezone Asia/Shanghai &&\nmkdir -p /root/vertex &&\nchmod 777 /root/vertex &&\ndocker run -d --name vertex --restart unless-stopped --network host -v /root/vertex:/vertex -e TZ=Asia/Shanghai lswl/vertex:stable",
-          "description": "推荐 Debian 11 纯净系统，Docker Host 网络，访问 主机IP:3000"
-        },
-        {
           "id": "vertex-docker",
           "name": "Vertex Docker 手动安装",
           "url": "docker pull lswl/vertex-base:latest\ndocker run -d \\\n  --name vertex \\\n  -v /root/vertex:/vertex \\\n  -p 3000:3000 \\\n  -e TZ=Asia/Shanghai \\\n  --restart unless-stopped \\\n  lswl/vertex:stable",
@@ -497,6 +491,5 @@ export const mockData = {
       ]
     }
   ],
-  "title": "VPS 助手",
-  "search": "bing"
+  "title": "VPS 助手"
 }
