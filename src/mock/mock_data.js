@@ -355,6 +355,12 @@ export const mockData = {
           "name": "Argox",
           "url": "bash <(wget -qO- https://raw.githubusercontent.com/fscarmen/argox/main/argox.sh)",
           "description": "fscarmen Argox 脚本"
+        },
+        {
+          "id": "install-v2ray-agent",
+          "name": "v2ray-agent 一键安装",
+          "url": "wget -P /root -N --no-check-certificate \"https://raw.githubusercontent.com/mack-a/v2ray-agent/master/install.sh\" && chmod 700 /root/install.sh && /root/install.sh",
+          "description": "mack-a v2ray-agent 代理脚本一键安装"
         }
       ]
     },
@@ -437,6 +443,56 @@ export const mockData = {
           "name": "禁用 IPv6",
           "url": "# 向配置文件写入禁用 IPv6 的规则\necho \"net.ipv6.conf.all.disable_ipv6 = 1\" >> /etc/sysctl.conf\necho \"net.ipv6.conf.default.disable_ipv6 = 1\" >> /etc/sysctl.conf\necho \"net.ipv6.conf.lo.disable_ipv6 = 1\" >> /etc/sysctl.conf\n\n# 让配置立即生效\nsysctl -p",
           "description": "通过 sysctl 禁用 IPv6"
+        }
+      ]
+    },
+    {
+      "id": "pt-seedbox",
+      "name": "PT 刷流与做种脚本",
+      "icon": "📥",
+      "order": 10,
+      "sites": [
+        {
+          "id": "dedicated-seedbox-install",
+          "name": "Dedicated-Seedbox 一键安装（VPS/独立机）",
+          "url": "bash <(wget -qO- https://raw.githubusercontent.com/jerry048/Dedicated-Seedbox/main/Install.sh) \\\n  --user jerry048 \\\n  --password 'REPLACE_WITH_A_STRONG_PASSWORD' \\\n  --source static \\\n  --qb-version 5.3.1 \\\n  --libtorrent-version v2.1.3 \\\n  --components qbittorrent,tuning,bbr \\\n  --bbr-algo bbrw",
+          "description": "安装 qBittorrent 5.3.1 + BBRw 做种盒子，需替换用户名与密码"
+        },
+        {
+          "id": "dedicated-seedbox-rootless",
+          "name": "Dedicated-Seedbox 非 root 安装",
+          "url": "bash <(wget -qO- https://raw.githubusercontent.com/jerry048/Dedicated-Seedbox/main/Install.sh) \\\n  --rootless \\\n  --webui-username jerry048 \\\n  --password 'REPLACE_WITH_A_STRONG_PASSWORD' \\\n  --source static \\\n  --qb-version 5.3.1 \\\n  --libtorrent-version v2.1.3",
+          "description": "共享/无 root 账号，仅安装 qBittorrent"
+        },
+        {
+          "id": "seedboxctl-status",
+          "name": "seedboxctl 状态检查",
+          "url": "seedboxctl status",
+          "description": "查看 Dedicated-Seedbox 托管服务运行状态"
+        },
+        {
+          "id": "seedboxctl-restart",
+          "name": "重启 qBittorrent",
+          "url": "sudo seedboxctl qbittorrent restart --user jerry048",
+          "description": "重启由 seedboxctl 管理的 qBittorrent"
+        },
+        {
+          "id": "vertex-oneclick",
+          "name": "Vertex 一键安装（VPS）",
+          "url": "apt update -y &&\napt upgrade -y &&\napt install apparmor apparmor-utils -y &&\napt install curl -y &&\ncurl -fsSL https://get.docker.com -o get-docker.sh &&\nsh get-docker.sh &&\ntimedatectl set-timezone Asia/Shanghai &&\nmkdir -p /root/vertex &&\nchmod 777 /root/vertex &&\ndocker run -d --name vertex --restart unless-stopped --network host -v /root/vertex:/vertex -e TZ=Asia/Shanghai lswl/vertex:stable",
+          "description": "推荐 Debian 11 纯净系统，Docker Host 网络，访问 主机IP:3000"
+        },
+        {
+          "id": "vertex-docker",
+          "name": "Vertex Docker 手动安装",
+          "url": "docker pull lswl/vertex-base:latest\ndocker run -d \\\n  --name vertex \\\n  -v /root/vertex:/vertex \\\n  -p 3000:3000 \\\n  -e TZ=Asia/Shanghai \\\n  --restart unless-stopped \\\n  lswl/vertex:stable",
+          "description": "先拉底包再启动功能包，映射 3000 端口"
+        },
+        {
+          "id": "vertex-password",
+          "name": "查看 Vertex 初始密码",
+          "url": "more /root/vertex/data/password",
+          "description": "面板用户名 admin，登录后请立即修改密码"
         }
       ]
     }
