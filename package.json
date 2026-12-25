@@ -1,7 +1,7 @@
 {
   "name": "vps-assistant",
-  "version": "1.0.0",
-  "date": "2026-04-15",
+  "version": "1.1.0",
+  "date": "2026-12-25",
   "description": "🖥️ VPS 命令导航站 - 分类整理常用运维命令，一键复制，高效运维",
   "private": false,
   "type": "module",
